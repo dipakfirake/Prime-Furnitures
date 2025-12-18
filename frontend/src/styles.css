@@ -1,0 +1,68 @@
+:root {
+  --brown: #8b5e34;
+  --bg: #fff7ef;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: var(--brown);
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.text-brown {
+  color: var(--brown);
+}
+
+.btn-brown {
+  background: var(--brown);
+  color: #fff;
+  border: none;
+  transition: 0.2s ease;
+}
+
+.btn-brown:hover {
+  opacity: 0.9;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+.product-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+/* fallback if browser doesn't support aspect-ratio */
+@supports not (aspect-ratio: 4 / 3) {
+  .product-img {
+    height: 250px;
+  }
+}
+
+/* Developer avatar (circular) */
+.dev-img {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: 0.5rem auto 0.75rem auto;
+  box-shadow: 0 10px 24px rgba(35,31,32,0.12);
+}

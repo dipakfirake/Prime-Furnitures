@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import dipakImg from "../images/dipak.png";
+import prashantImg from "../images/prashant.png";
+import pranjaliImg from "../images/pranjali.jpg";
 
 export default function About() {
   return (
@@ -49,7 +52,7 @@ export default function About() {
       <div className="row g-3">
         <div className="col-12 col-sm-6 col-md-4">
           <div className="card dev-card">
-            <img src="./src/images/dipak.png" alt="Dipak Firake" className="dev-img" />
+            <img src={dipakImg} alt="Dipak Firake" className="dev-img" />
             <div className="card-body">
               <h6 className="fw-semibold mb-1 dev-role">Full-Stack Developer</h6>
               <div className="dev-name">Dipak Firake</div>
@@ -59,7 +62,7 @@ export default function About() {
 
         <div className="col-12 col-sm-6 col-md-4">
           <div className="card dev-card">
-            <img src="./src/images/prashant.png" alt="Prashant Patil" className="dev-img" />
+            <img src={prashantImg} alt="Prashant Patil" className="dev-img" />
             <div className="card-body">
               <h6 className="fw-semibold mb-1 dev-role">Full-Stack Developer</h6>
               <div className="dev-name">Prashant Patil</div>
@@ -69,7 +72,7 @@ export default function About() {
 
         <div className="col-12 col-sm-6 col-md-4">
           <div className="card">
-            <img src="./src/images/pranjali.jpg" alt="Pranjali Rane" className="dev-img" />
+            <img src={pranjaliImg} alt="Pranjali Rane" className="dev-img" />
             <div className="card-body">
               <h6 className="fw-semibold mb-1">Full-Stack Developer</h6>
               <div>Pranjali Rane</div>

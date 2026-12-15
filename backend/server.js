@@ -24,7 +24,10 @@ app.use(errorHandler);
 const seedDemoUsers = async () => {
   const demoAccounts = [
     { name: 'Prashant Patil', email: 'admin@primefurnitures.com', password: 'Admin@123', role: 'admin' },
-    { name: 'Sneha Joshi', email: 'sneha.joshi@primefurnitures.com', password: 'User@123', role: 'user' }
+    { name: 'Sneha Joshi', email: 'sneha.joshi@primefurnitures.com', password: 'User@123', role: 'user' },
+    { name: 'Rohan Shinde', email: 'rohan.shinde@primefurnitures.com', password: 'User@123', role: 'user' },
+    { name: 'Pooja More', email: 'pooja.more@primefurnitures.com', password: 'User@123', role: 'user' },
+    { name: 'Vikram Pawar', email: 'vikram.pawar@primefurnitures.com', password: 'User@123', role: 'user' }
   ];
   for (const acc of demoAccounts) {
     const existing = await query('SELECT id FROM Users WHERE email = ?', [acc.email]);
@@ -101,11 +104,64 @@ const seedDemoProducts = async () => {
   }
 };
 
+const seedDemoOrders = async () => {
+  const rows = await query('SELECT COUNT(*) AS cnt FROM Orders');
+  if (rows[0]?.cnt > 0) return;
+
+  const sampleOrders = [
+    {
+      email: 'sneha.joshi@primefurnitures.com',
+      productTitle: 'Modern Leather Sofa',
+      qty: 1,
+      status: 'delivered',
+      address: { fullName: 'Sneha Joshi', line1: 'Flat 402, Shivaji Nagar', line2: 'FC Road', city: 'Pune', pincode: '411004', phone: '9822011223' }
+    },
+    {
+      email: 'rohan.shinde@primefurnitures.com',
+      productTitle: 'Elegant Dining Table Set',
+      qty: 1,
+      status: 'shipped',
+      address: { fullName: 'Rohan Shinde', line1: 'B-12, Hiranandani Gardens', line2: 'Powai', city: 'Mumbai', pincode: '400076', phone: '9819044556' }
+    },
+    {
+      email: 'pooja.more@primefurnitures.com',
+      productTitle: 'Minimalist Study Desk',
+      qty: 2,
+      status: 'pending',
+      address: { fullName: 'Pooja More', line1: 'Plot 18, Dharampeth', line2: 'West High Court Rd', city: 'Nagpur', pincode: '440010', phone: '9765077889' }
+    }
+  ];
+
+  for (const item of sampleOrders) {
+    const users = await query('SELECT id FROM Users WHERE email = ?', [item.email]);
+    const products = await query('SELECT id, price FROM Products WHERE title = ?', [item.productTitle]);
+    if (!users.length || !products.length) continue;
+
+    const userId = users[0].id;
+    const product = products[0];
+    const total = product.price * item.qty;
+
+    const addrRes = await execute(
+      'INSERT INTO Addresses (fullName, line1, line2, city, pincode, phone, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())',
+      [item.address.fullName, item.address.line1, item.address.line2, item.address.city, item.address.pincode, item.address.phone]
+    );
+    const orderRes = await execute(
+      'INSERT INTO Orders (userId, total, status, addressId, createdAt, updatedAt) VALUES (?, ?, ?, ?, NOW(), NOW())',
+      [userId, total, item.status, addrRes.insertId]
+    );
+    await execute(
+      'INSERT INTO OrderItems (orderId, productId, qty, price, createdAt, updatedAt) VALUES (?, ?, ?, ?, NOW(), NOW())',
+      [orderRes.insertId, product.id, item.qty, product.price]
+    );
+  }
+};
+
 (async () => {
   try {
     await pool.query('SELECT 1');
     await seedDemoUsers();
     await seedDemoProducts();
+    await seedDemoOrders();
     const PORT = process.env.PORT || 5000;
     app.listen(PORT, () => console.log(`Server running on ${PORT}`));
   } catch (err) {
